@@ -43,7 +43,8 @@
 </head>
 <body>
   <div class="app">
-    <h1>order your hamburger</h1>
+    <h1>order your hamburger 🍔 </h1>
+    <audio src="images/music.mp3" controls loop></audio>
 
     <div class="stage">
       <div id="hamburger"></div>
@@ -69,12 +70,12 @@
     const toppings = [
       { id: "lettuce", name: "lettuce", price: 5,  img: "images/lettuce.png", color: "#5a9e3c" },
       { id: "tomato",  name: "tomato", price: 5,  img: "images/tomato.png",  color: "#d8432f" },
-      { id: "cheese",  name: "cheese",       price: 10, img: "images/cheese.png",  color: "#e8b923" },
-      { id: "ham",     name: "ham",       price: 15, img: "images/ham.png",     color: "#e58b8b" },
-      { id: "egg",     name: "fried egg",    price: 10, img: "images/egg.png",     color: "#f0c040" },
-      { id: "bacon",   name: "bacon",     price: 20, img: "images/bacon.png",   color: "#a6432f" }
+      { id: "cheese",  name: "cheese",price: 10, img: "images/cheese.png",  color: "#e8b923" },
+      { id: "ham",     name: "ham", price: 15, img: "images/ham.png",     color: "#e58b8b" },
+      { id: "egg",     name: "fried egg", price: 10, img: "images/egg.png",     color: "#f0c040" },
+      { id: "bacon",   name: "bacon", price: 20, img: "images/bacon.png",   color: "#a6432f" }
     ];
-    const basePrice = 30; // ราคาขนมปังเปล่า
+    const basePrice = 30; 
 
     // ===== 2) ส่วนการทำงาน =====
     const hamburgerEl = document.querySelector("#hamburger");
@@ -83,10 +84,10 @@
     const messageEl = document.querySelector("#message");
     const lastEl = document.querySelector("#last");
 
-    let chosen = [];  // id ที่เลือก เรียงตามลำดับที่ติ๊ก (ติ๊กก่อน = อยู่ล่าง)
+    let chosen = [];  
     lastEl.textContent = "last order : " + (localStorage.getItem("lastOrder") || "-");
 
-    // สร้างเลเยอร์รูป ถ้าโหลดรูปไม่ได้ให้ใช้กล่องสีแทน
+    
     function makeLayer(item, extraClass) {
       const img = document.createElement("img");
       img.className = "layer " + (extraClass || "");
@@ -106,7 +107,7 @@
       return basePrice + chosen.reduce((sum, id) => sum + toppings.find(t => t.id === id).price, 0);
     }
 
-    // วาดใหม่ทั้งหมด (newId = ตัวที่เพิ่งติ๊ก ให้มีแอนิเมชันตกลงมา)
+    
     function render(newId) {
       hamburgerEl.innerHTML = "";
       hamburgerEl.appendChild(makeLayer(breadBottom));
@@ -118,7 +119,7 @@
       totalEl.textContent = "total " + calcTotal() + " ฿";
     }
 
-    // สร้างรายการติ๊กท็อปปิ้ง
+    
     toppings.forEach(function (t) {
       const label = document.createElement("label");
       label.className = "item";
