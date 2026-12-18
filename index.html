@@ -37,6 +37,7 @@
     #total { font-size: 20px; font-weight: 700; margin: 12px 0 4px; }
     #message { min-height: 1.5em; margin: 6px 0; }
     #last { color: #6b7a74; font-size: 14px; }
+    #bgm  { position : fixed ; bottom : 12px ; left : 50% ; transform : translateX (-50%) ; }
 
     @media (max-width: 640px) { .app { grid-template-columns: 1fr; } }
   </style>
@@ -155,7 +156,9 @@
     });
 
     render();
+
+  <audio id="bgm" src="images/music.mp3" controls loop></audio>
   </script>
-<audio src="images/music.mp3" controls loop></audio>
+
 </body>
 </html>
